@@ -1,0 +1,18 @@
+interval: 10
+
+telegram:
+  token: ""
+  chat_id: ""
+
+hosts:
+  - name: "postgres"
+    type: "tcp"
+    target: "localhost:5432"
+
+  - name: "redis"
+    type: "tcp"
+    target: "localhost:6379"
+
+  - name: "api"
+    type: "http"
+    target: "http://localhost:8080/health"
