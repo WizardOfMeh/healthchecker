@@ -1,4 +1,4 @@
-interval: 10
+interval: 30
 
 telegram:
   token: ""
