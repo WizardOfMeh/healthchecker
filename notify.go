@@ -18,7 +18,7 @@ type telegramRequest struct {
 
 var tgClient = &http.Client{Timeout: 10 * time.Second}
 
-// processResults сранивает текщий стейт с предыдущимб возращает новый
+// processResults сравнивает текущий стейт с предыдущим и возвращает новый
 func processResults(current, prev map[string]bool, cfg *Config) map[string]bool {
 	next := make(map[string]bool, len(current))
 
