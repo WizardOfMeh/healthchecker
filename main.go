@@ -41,7 +41,6 @@ func loadConfig(path string) (*Config, error) {
 }
 
 func main() {
-	// todo переделать на флаги комендной строки или енв
 	cfg, err := loadConfig("config.yaml")
 	if err != nil {
 		log.Fatalf("Не удалось загрузить config.yaml: %v", err)
