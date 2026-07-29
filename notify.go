@@ -74,7 +74,7 @@ func statusText(up bool) string {
 
 func formatAlert(name string, wasUp, nowUp bool) string {
 	if wasUp && !nowUp {
-		return name + " упаль"
+		return name + " is down"
 	}
-	return name + " поднялся"
+	return name + " is up"
 }
