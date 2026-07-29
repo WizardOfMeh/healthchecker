@@ -30,7 +30,6 @@ func runRound(ctx context.Context, hosts []Host) map[string]bool {
 		wg.Add(1)
 		go func(host Host) {
 			defer wg.Done()
-			// fmt.Println ("DEBUG: start checking, host.Name) // убрать
 			r := check(ctx, host)
 			mu.Lock()
 			results[r.Name] = r.Up
