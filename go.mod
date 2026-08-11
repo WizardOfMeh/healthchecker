@@ -1,4 +1,4 @@
-module healthchecker
+module github.com/WizardOfMeh/healthchecker
 
 go 1.25.5
 

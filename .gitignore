@@ -1,1 +1,3 @@
 *.exe
+/healthchecker
+config.yaml
