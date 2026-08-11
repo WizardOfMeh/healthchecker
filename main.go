@@ -43,17 +43,17 @@ func loadConfig(path string) (*Config, error) {
 func main() {
 	cfg, err := loadConfig("config.yaml")
 	if err != nil {
-		log.Fatalf("Не удалось загрузить config.yaml: %v", err)
+		log.Fatalf("load config.yaml: %v", err)
 	}
 
 	if cfg.Interval <= 0 {
-		log.Fatalf("Interval должен быть > 0, получено: %d", cfg.Interval)
+		log.Fatalf("interval must be > 0, got %d", cfg.Interval)
 	}
 	if len(cfg.Hosts) == 0 {
-		log.Fatalf("Список hosts пуст")
+		log.Fatalf("hosts list is empty")
 	}
 
-	log.Printf("Healthcheck запущен: %d хостов, интервал %d сек.", len(cfg.Hosts), cfg.Interval)
+	log.Printf("healthchecker started: %d hosts, interval %ds", len(cfg.Hosts), cfg.Interval)
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
@@ -68,7 +68,7 @@ func main() {
 	for {
 		select {
 		case <-ctx.Done():
-			log.Println("Сворачиваемся")
+			log.Println("shutting down")
 			return
 		case <-ticker.C:
 			current := runRound(ctx, cfg.Hosts)

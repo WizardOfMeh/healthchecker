@@ -18,7 +18,8 @@ type telegramRequest struct {
 
 var tgClient = &http.Client{Timeout: 10 * time.Second}
 
-// processResults сравнивает текущий стейт с предыдущим и возвращает новый
+// processResults compares the current state against the previous round and
+// returns the new one, alerting only where a host flipped.
 func processResults(current, prev map[string]bool, cfg *Config) map[string]bool {
 	next := make(map[string]bool, len(current))
 
@@ -27,7 +28,7 @@ func processResults(current, prev map[string]bool, cfg *Config) map[string]bool 
 		wasUp, known := prev[name]
 
 		if !known {
-			log.Printf("Статус %q: %s", name, statusText(up))
+			log.Printf("status %q: %s", name, statusText(up))
 			continue
 		}
 
@@ -36,9 +37,9 @@ func processResults(current, prev map[string]bool, cfg *Config) map[string]bool 
 		}
 
 		msg := formatAlert(name, wasUp, up)
-		log.Printf("Смена статуса: %s", msg)
+		log.Printf("state change: %s", msg)
 
-		//Асинхронная отправка
+		// Fire and forget: a slow Telegram API must not stall the round.
 		go sendTelegram(cfg.Telegram.Token, cfg.Telegram.ChatID, msg)
 	}
 
@@ -49,19 +50,19 @@ func sendTelegram(token, chatID, text string) {
 	url := fmt.Sprintf(telegramAPIURL, token)
 	body, err := json.Marshal(telegramRequest{ChatID: chatID, Text: text})
 	if err != nil {
-		log.Printf("ошибка маршалинга TG: %v", err)
+		log.Printf("marshal telegram request: %v", err)
 		return
 	}
 
 	resp, err := tgClient.Post(url, "application/json", bytes.NewReader(body))
 	if err != nil {
-		log.Printf("ошибка отправки в TG: %v", err)
+		log.Printf("send telegram message: %v", err)
 		return
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		log.Printf("Telegram API вернул код %d", resp.StatusCode)
+		log.Printf("telegram API returned status %d", resp.StatusCode)
 	}
 }
 
