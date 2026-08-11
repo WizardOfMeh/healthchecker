@@ -72,6 +72,9 @@ func main() {
 			return
 		case <-ticker.C:
 			current := runRound(ctx, cfg.Hosts)
+			if ctx.Err() != nil {
+				return
+			}
 			prev = processResults(current, prev, cfg)
 		}
 	}
