@@ -31,7 +31,7 @@ go build -o healthchecker .
 
 ## Configuration
 
-Create `config.yaml` next to the binary:
+Copy the example and fill it in: `cp config.example.yaml config.yaml`
 
 ```yaml
 interval: 30          # seconds between check rounds
@@ -76,12 +76,11 @@ An HTTP check counts as up when the response status is below 500. A TCP check co
 Sample output:
 
 ```
-2026/06/08 14:21:03 Healthcheck запущен: 3 хостов, интервал 30 сек.
-2026/06/08 14:21:03 Статус "postgres": UP
-2026/06/08 14:21:03 Статус "redis": UP
-2026/06/08 14:21:03 Статус "api": UP
-2026/06/08 14:23:33 TCP недоступен "redis" (10.0.0.10:6379): connection refused
-2026/06/08 14:23:33 Смена статуса: redis is down
+2026/08/11 09:08:57 healthchecker started: 3 hosts, interval 30s
+2026/08/11 09:08:57 TCP check failed "redis" (localhost:6379): connection refused
+2026/08/11 09:08:57 status "api": DOWN
+2026/08/11 09:08:57 status "redis": DOWN
+2026/08/11 09:08:57 status "postgres": DOWN
 ```
 
 ## Run as a systemd service
@@ -124,6 +123,7 @@ Each round `runRound` spawns one goroutine per host, collects results into a map
 
 ## Roadmap
 
+- [ ] Structured logging with `log/slog`
 - [ ] Config path via CLI flag / environment variable
 - [ ] Unit tests for `processResults`
 - [ ] Dockerfile

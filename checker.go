@@ -48,7 +48,7 @@ func check(ctx context.Context, h Host) Result {
 	case "http":
 		return checkHTTP(ctx, h)
 	default:
-		log.Printf("Неизвестный тип проверки %q для хоста %q", h.Type, h.Name)
+		log.Printf("unknown check type %q for host %q", h.Type, h.Name)
 		return Result{Name: h.Name, Up: false}
 	}
 }
@@ -57,8 +57,7 @@ func checkTCP(ctx context.Context, h Host) Result {
 	dialer := net.Dialer{Timeout: checkTimeout}
 	conn, err := dialer.DialContext(ctx, "tcp", h.Target)
 	if err != nil {
-		// не достучались
-		log.Printf("TCP недоступен %q (%s): %v", h.Name, h.Target, err)
+		log.Printf("TCP check failed %q (%s): %v", h.Name, h.Target, err)
 		return Result{Name: h.Name, Up: false}
 	}
 	_ = conn.Close()
@@ -73,14 +72,14 @@ func checkHTTP(ctx context.Context, h Host) Result {
 
 	resp, err := httpClient.Do(req)
 	if err != nil {
-		log.Printf("HTTP-проверка %q (%s): %v", h.Name, h.Target, err)
+		log.Printf("HTTP check failed %q (%s): %v", h.Name, h.Target, err)
 		return Result{Name: h.Name, Up: false}
 	}
 	defer resp.Body.Close()
 
 	up := resp.StatusCode < 500
 	if !up {
-		log.Printf("HTTP-проверка %q (%s): код %d", h.Name, h.Target, resp.StatusCode)
+		log.Printf("HTTP check %q (%s): status %d", h.Name, h.Target, resp.StatusCode)
 	}
 	return Result{Name: h.Name, Up: up}
 }
